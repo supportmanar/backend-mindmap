@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backend Mindmap</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Backend <span>Mindmap</span></h1>
+  <input id="search" type="search" placeholder="Search topics (e.g. kafka, jwt, nginx)">
+  <div class="btns">
+    <button id="expand">Expand all</button>
+    <button id="collapse">Collapse</button>
+    <button id="fit">Fit</button>
+    <button id="reset">Reset progress</button>
+  </div>
+  <div class="prog"><div id="bar"></div><span id="pct">0%</span></div>
+</header>
+<svg id="map"><g id="viewport"><g id="links"></g><g id="nodes"></g></g></svg>
+<aside id="panel" class="hidden">
+  <button id="close">&times;</button>
+  <div id="crumbs"></div>
+  <h2 id="ptitle"></h2>
+  <p id="pdesc"></p>
+  <label class="chk"><input type="checkbox" id="learned"> Mark as learned</label>
+  <div id="pstats"></div>
+  <a id="plink" target="_blank" rel="noopener">Search tutorials &rarr;</a>
+</aside>
+<div class="hint">Drag to pan &middot; scroll to zoom &middot; click a node to open/collapse</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
