@@ -4,43 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Backend Mindmap</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header>
-  <button id="menu" title="Branches">&#9776;</button>
-  <h1>Backend <span>Mindmap</span></h1>
-  <div class="sw"><input id="search" type="search" placeholder="Search topics  ( / )" autocomplete="off"><div id="results"></div></div>
-  <div class="btns">
-    <button id="next" class="primary" title="Jump to next unlearned topic (N)">Next up &rarr;</button>
-    <button id="overview">Overview</button>
-    <button id="expand">Expand all</button>
-    <button id="fit" title="F">Fit</button>
-    <label class="focus" title="Opening a branch collapses its siblings"><input type="checkbox" id="focus" checked> Focus</label>
-    <button id="reset">Reset</button>
-  </div>
+  <a class="logo" href="#">Backend <span>Mindmap</span></a>
+  <div class="sw"><input id="search" type="search" placeholder="Search topics ( / )" autocomplete="off"><div id="results"></div></div>
+  <button id="next" title="Jump to your next unlearned topic">Next up &rarr;</button>
   <div class="prog"><div id="bar"></div><span id="pct">0%</span></div>
 </header>
-<aside id="side">
-  <div class="sh">Branches</div>
-  <div id="list"></div>
-  <div class="keys"><b>Keys</b> &larr; &rarr; &uarr; &darr; move &middot; Enter open/close &middot; L learned &middot; N next up &middot; / search &middot; F fit</div>
-</aside>
-<svg id="map"><g id="viewport"><g id="links"></g><g id="nodes"></g></g></svg>
-<svg id="mm"><g id="mmn"></g><rect id="mmv"></rect></svg>
-<aside id="panel" class="hidden">
-  <button id="close">&times;</button>
-  <div id="crumbs"></div>
-  <h2 id="ptitle"></h2>
-  <p id="pdesc"></p>
-  <label class="chk"><input type="checkbox" id="learned"> Mark as learned</label>
-  <div id="pstats"></div>
-  <div id="pkids"></div>
-  <a id="plink" target="_blank" rel="noopener">Search tutorials &rarr;</a>
-</aside>
+<main>
+  <nav id="crumbs"></nav>
+  <div id="app"></div>
+  <footer>Progress is saved in your browser. <a href="#" id="reset">Reset progress</a></footer>
+</main>
 <div id="toast"></div>
-<div class="hint">Click a branch to start &middot; drag to pan &middot; scroll to zoom</div>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
