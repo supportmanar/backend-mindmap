@@ -3,14 +3,16 @@ const COLORS=['#4cc9f0','#f72585','#b5179e','#7209b7','#4361ee','#4895ef','#80ed
 const ICONS=['🧱','💻','🗄️','🔌','📡','📨','🌐','🏠','📦','☁️','🚀','🧪','👁️','🔐','🏛️','🏁'];
 function norm(r,parent,ci){
   const n={name:'',desc:'',children:[],parent};
+  let kids=[];
   if(typeof r==='string')n.name=r;
-  else{n.name=r[0];for(const x of r.slice(1)){if(typeof x==='string')n.desc=x;else if(Array.isArray(x))n.children=x.map((c,i)=>norm(c,n,i));}}
+  else{n.name=r[0];for(const x of r.slice(1)){if(typeof x==='string')n.desc=x;else if(Array.isArray(x))kids=x;}}
   n.id=(parent?parent.id+'/':'')+n.name;
   n.depth=parent?parent.depth+1:0;
   n.color=parent?(parent.depth===0?COLORS[ci+1]:parent.color):COLORS[0];
   n.icon=n.depth===0?'🧭':(n.depth===1?ICONS[ci]||'':'');
   n.label=n.depth===1?n.name.replace(/^\d+\s*/,''):n.name;
   n.num=n.depth===1?(n.name.match(/^\d+/)||[''])[0].padStart(2,'0'):'';
+  n.children=kids.map((c,i)=>norm(c,n,i));
   return n;
 }
 const root=norm(window.RAW,null,0);
@@ -18,8 +20,8 @@ const all=[];(function c(n){all.push(n);n.children.forEach(c);})(root);
 (function lv(n){n.leaves=n.children.length?n.children.flatMap(c=>{lv(c);return c.leaves;}):[n];})(root);
 const byId=new Map(all.map(n=>[n.id,n]));
 const leaves=root.leaves;
-let learned=new Set(JSON.parse(localStorage.getItem('bm-learned')||'[]'));
-const save=()=>localStorage.setItem('bm-learned',JSON.stringify([...learned]));
+let learned=new Set(JSON.parse(localStorage.getItem('bm-learned2')||'[]'));
+const save=()=>localStorage.setItem('bm-learned2',JSON.stringify([...learned]));
 const done=n=>n.leaves.filter(l=>learned.has(l.id)).length;
 const isL=n=>done(n)===n.leaves.length;
 const pct=n=>Math.round(done(n)/n.leaves.length*100);
